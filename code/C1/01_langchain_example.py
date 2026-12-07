@@ -52,8 +52,8 @@ llm = ChatOpenAI(
     model="glm-4.7-flash-free",
     temperature=0.7,
     max_tokens=4096,
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://aihubmix.com/v1"
+    api_key=os.getenv("AIHUBMIX_API_KEY"),
+    base_url="https://aihubmix.com/v1",
 )
 
 # llm = ChatOpenAI(
@@ -68,8 +68,13 @@ llm = ChatOpenAI(
 question = "文中举了哪些例子？"
 
 # 在向量存储中查询相关文档
+
 retrieved_docs = vectorstore.similarity_search(question, k=3)
 docs_content = "\n\n".join(doc.page_content for doc in retrieved_docs)
 
 answer = llm.invoke(prompt.format(question=question, context=docs_content))
 print(answer)
+
+# chain = prompt | llm
+# answer = chain.invoke({"question": question, "context": docs_content})
+# print(answer.content)
